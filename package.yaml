@@ -27,7 +27,7 @@ dependencies:
   - bytestring
   - mtl
   - transformers
-  - barbies ^>= 2.0.1
+  - barbies >= 2.0.1 && < 3
   - barbies-th
   - containers
   - array

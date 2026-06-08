@@ -13,6 +13,7 @@ import Hardware.Intel8080.ALU
 import Hardware.Intel8080.Microcode
 
 import Control.Lens hiding (Index)
+import Control.Monad (when, unless)
 import Control.Monad.State
 import Control.Arrow ((&&&))
 import Control.Monad.Trans.Maybe

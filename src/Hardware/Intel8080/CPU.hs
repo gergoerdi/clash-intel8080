@@ -1,5 +1,6 @@
 {-# LANGUAGE RecordWildCards, LambdaCase #-}
 {-# LANGUAGE TemplateHaskell #-}
+{-# OPTIONS -freduction-depth=0 #-}
 module Hardware.Intel8080.CPU where
 
 import Clash.Prelude hiding (lift)
@@ -15,6 +16,7 @@ import Hardware.Intel8080.Microcode
 import Hardware.Intel8080.Microcode.Compress
 import Hardware.Intel8080.MicroCPU
 
+import Control.Monad
 import Control.Monad.State
 import Control.Monad.Trans.Maybe
 import Control.Monad.Except
@@ -180,6 +182,8 @@ exec ptr = do
         Right () -> do
             load <- addressing teardown
             maybe fetchNext (assign phase . Executing load) next
+
+instance (NFDataX a, NFDataX b) => NFDataX (Wedge a b)
 
 addressing :: Wedge OutAddr InAddr -> CPU Bool
 addressing Nowhere = return False

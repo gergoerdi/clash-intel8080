@@ -9,6 +9,7 @@ import Hardware.Intel8080.Microcode
 import Hardware.Intel8080.MicroCPU
 
 import Clash.Prelude hiding (lift)
+import Control.Monad
 import Control.Monad.Reader
 import Control.Monad.State
 import Control.Monad.Except
